@@ -27,10 +27,12 @@ const config = getDefaultConfig({
   chains: [mainnet, polygon, optimism, arbitrum, base],
 });
 
+const queryClient = new QueryClient();
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <WagmiProvider config={config}>
-      <QueryClientProvider client={new QueryClient()}>
+      <QueryClientProvider client={queryClient}>
         <RainbowKitProvider>
           <App />
         </RainbowKitProvider>

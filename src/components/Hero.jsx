@@ -1,132 +1,127 @@
 import React from 'react';
-import { Recycle, Coins, Award, Leaf, ArrowRight, Smartphone } from 'lucide-react';
-import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { useAccount } from 'wagmi';
+import { Leaf, Coins, Award, Recycle } from 'lucide-react';
 
 const Hero = () => {
-  const { isConnected } = useAccount();
-
-  const features = [
-    {
-      icon: Smartphone,
-      title: 'Scan & Verify',
-      description: 'Use your camera to scan recyclable items and generate verifiable proof-of-recycle'
-    },
-    {
-      icon: Coins,
-      title: 'Earn ECO Tokens',
-      description: 'Get rewarded with crypto tokens for every verified recycling action'
-    },
-    {
-      icon: Award,
-      title: 'Collect NFTs',
-      description: 'Unlock unique collectible NFT badges for recycling milestones'
-    },
-    {
-      icon: Leaf,
-      title: 'Track Impact',
-      description: 'See your environmental impact and compete on community leaderboards'
-    }
-  ];
-
   return (
-    <div className="py-12 lg:py-20">
+    <div className="space-y-12">
       {/* Hero Section */}
-      <div className="text-center mb-16">
-        <h1 className="text-4xl lg:text-6xl font-extrabold text-text mb-6">
-          Turn Your <span className="text-primary">Recycling</span> Into<br />
-          <span className="text-accent">Crypto Rewards</span>
-        </h1>
-        <p className="text-lg lg:text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-          Join the circular economy revolution. Scan recyclable items, earn ECO tokens, 
-          collect NFT badges, and make a real environmental impact.
-        </p>
-        
-        {!isConnected ? (
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <ConnectButton />
-            <p className="text-sm text-gray-500">Connect your wallet to get started</p>
-          </div>
-        ) : (
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <div className="flex items-center gap-2 px-6 py-3 bg-green-100 rounded-lg">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className="text-green-700 font-medium">Wallet Connected</span>
+      <section className="text-center py-12">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex justify-center mb-6">
+            <div className="p-4 bg-green-600 rounded-full animate-pulse-eco">
+              <Recycle className="w-12 h-12 text-white" />
             </div>
-            <p className="text-sm text-gray-500">Start scanning items to earn rewards!</p>
           </div>
-        )}
-      </div>
+          
+          <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6">
+            Turn Your
+            <span className="text-green-600 block">Recycling</span>
+            Into Crypto Rewards
+          </h1>
+          
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Scan recyclable items, earn ECO tokens, collect unique NFTs, and make a real impact on the environment.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button className="btn-primary text-lg px-8 py-4">
+              Start Recycling 🌱
+            </button>
+            <button className="btn-secondary text-lg px-8 py-4">
+              Learn More
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Features Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-        {features.map((feature, index) => (
-          <div key={index} className="card text-center hover:shadow-lg transition-shadow duration-300">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-              <feature.icon className="w-6 h-6 text-primary" />
+      <section className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          {
+            icon: <Recycle className="w-8 h-8 text-green-600" />,
+            title: 'Scan & Verify',
+            description: 'Use your camera to scan recyclable items and create verifiable proof-of-recycle'
+          },
+          {
+            icon: <Coins className="w-8 h-8 text-green-600" />,
+            title: 'Earn ECO Tokens',
+            description: 'Get rewarded with native ERC-20 tokens for every verified recycling action'
+          },
+          {
+            icon: <Award className="w-8 h-8 text-green-600" />,
+            title: 'Collect NFTs',
+            description: 'Unlock unique collectible badges and achievements as you reach milestones'
+          },
+          {
+            icon: <Leaf className="w-8 h-8 text-green-600" />,
+            title: 'Track Impact',
+            description: 'See your environmental impact with detailed analytics and leaderboards'
+          }
+        ].map((feature, index) => (
+          <div key={index} className="card text-center hover:shadow-lg transition-shadow">
+            <div className="flex justify-center mb-4">
+              {feature.icon}
             </div>
-            <h3 className="text-lg font-bold text-text mb-2">{feature.title}</h3>
-            <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+            <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
+            <p className="text-gray-600 text-sm">{feature.description}</p>
           </div>
         ))}
-      </div>
+      </section>
 
       {/* Stats Section */}
-      <div className="card mb-16">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-text mb-2">Global Impact</h2>
-          <p className="text-gray-600">See what our community has achieved together</p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="text-center">
-            <div className="text-3xl font-extrabold text-primary mb-2">1,234,567</div>
-            <div className="text-sm text-gray-600">Items Recycled</div>
+      <section className="card bg-gradient-to-r from-green-600 to-green-700 text-white">
+        <div className="grid md:grid-cols-3 gap-8 text-center">
+          <div>
+            <div className="text-3xl font-bold mb-2">50K+</div>
+            <div className="text-green-100">Items Recycled</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-extrabold text-accent mb-2">567.8</div>
-            <div className="text-sm text-gray-600">Tons CO₂ Saved</div>
+          <div>
+            <div className="text-3xl font-bold mb-2">2.5M</div>
+            <div className="text-green-100">ECO Tokens Earned</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-extrabold text-primary mb-2">89,234</div>
-            <div className="text-sm text-gray-600">Active Users</div>
+          <div>
+            <div className="text-3xl font-bold mb-2">1,200</div>
+            <div className="text-green-100">Active Users</div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* How It Works */}
-      <div className="card">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-text mb-2">How It Works</h2>
-          <p className="text-gray-600">Start earning rewards in three simple steps</p>
+      <section className="text-center">
+        <h2 className="text-3xl font-bold text-gray-900 mb-8">How It Works</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              step: '1',
+              title: 'Scan Item',
+              description: 'Use your camera to scan recyclable items or visit partner locations'
+            },
+            {
+              step: '2',
+              title: 'Earn Rewards',
+              description: 'Receive ECO tokens and NFTs for verified recycling actions'
+            },
+            {
+              step: '3',
+              title: 'Redeem & Impact',
+              description: 'Use tokens for discounts, carbon credits, or track your environmental impact'
+            }
+          ].map((step, index) => (
+            <div key={index} className="relative">
+              <div className="flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                  {step.step}
+                </div>
+              </div>
+              <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+              <p className="text-gray-600">{step.description}</p>
+              {index < 2 && (
+                <div className="hidden md:block absolute top-6 left-full w-full h-0.5 bg-green-200 transform -translate-x-1/2"></div>
+              )}
+            </div>
+          ))}
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4">
-              <span className="text-2xl font-bold text-white">1</span>
-            </div>
-            <h3 className="text-lg font-bold text-text mb-2">Scan Items</h3>
-            <p className="text-gray-600 text-sm">Use your camera to scan recyclable items and verify their type</p>
-          </div>
-          
-          <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-4">
-              <span className="text-2xl font-bold text-white">2</span>
-            </div>
-            <h3 className="text-lg font-bold text-text mb-2">Earn Tokens</h3>
-            <p className="text-gray-600 text-sm">Receive ECO tokens and NFT badges for verified recycling actions</p>
-          </div>
-          
-          <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4">
-              <span className="text-2xl font-bold text-white">3</span>
-            </div>
-            <h3 className="text-lg font-bold text-text mb-2">Redeem Rewards</h3>
-            <p className="text-gray-600 text-sm">Use tokens for discounts, exclusive NFTs, or convert to fiat</p>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 };
